@@ -8,11 +8,11 @@
     + 保全空间结构，并非将一张图片reshape成一个vector；
     + 使用filter(depth一般和输入Channel一致)，在图像上进行Convolve，从而得到一些进一步的feature；
     + 将filter滑过image，即可得到一个activation map；深度列(depth column)是图像上的1个像素(如rgb中为1*1*3)；  
-      ![](https://github.com/cqchu/cs231n-Note-and-Assignment/tree/master/NotePicture/Lecture5/img2.png)
+      ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture5/img2.png)
     + 和正常的卷积一样，图像边缘也可以用各种填充方式去填充，从而使卷积后的图像和卷积前的图像有着相同size，且边缘信息不快速丢失，卷积核滑动的stride也可以不为1；  
       但应注意，最后filter必需要“正好”的滑过整副图片，如果不行可以使用填充周围像素去满足此条件；
     + 最终，通过多次convolve，可以提取图像的各个level的feature，convolve次数越多，提取到的feature越复杂：  
-      ![](https://github.com/cqchu/cs231n-Note-and-Assignment/tree/master/NotePicture/Lecture5/img3.png)
+      ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture5/img3.png)
     + 和生物上Neural的类比：每个Filter就是一个感受野(receptive field)，将一片区域的Neuron传到下一层；
     + 输入数据体的尺寸为W_1 * H_1 * D_1，filter数量K，filter的空间尺寸F，步长S，零填充数量P，输出数据体的尺寸为W_2 * H_2 * D_2 ，则：  
       W_2=(W_1-F+2P)/S+1  
