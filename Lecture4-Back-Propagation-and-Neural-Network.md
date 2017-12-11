@@ -25,4 +25,4 @@
   
 + 计算上的细节(一些Calculus上的内容)：  
   + Computation Graph中的一个Node往往有多个输入多个输出(常写成vector的形式)  
-    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img5.png)
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img6.png)
