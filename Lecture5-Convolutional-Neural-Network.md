@@ -1,5 +1,5 @@
 + 最基本的CNN组件:
-  ![](https://github.com/cqchu/cs231n-Note-and-Assignment/tree/master/NotePicture/Lecture5/img1.png)  
+  ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture5/img1.png)  
   其设计就是为了保留图像的空间信息，减少网络参数数量(降低训练难度和overfit的可能性)；
   + Fully Connected layer：
     + 就是正常的上层每个neural连接到下层每个neural上；
@@ -18,7 +18,7 @@
       W_2=(W_1-F+2P)/S+1  
       H_2=(H_1-F+2P)/S+1  
       D_2=K
-    + Dilated Convolutions(卷积扩张)：可以让Image上和filter卷积的元素间有空隙，此前讨论的无空隙认为是扩张为0，如x0*w0 + x1*w1 + x2*w2，现在扩张设为1，x0*w0 + x2*w1 + x4*w2；这样扩大了receptive field；
+    + Dilated Convolutions(卷积扩张)：可以让Image上和filter卷积的元素间有空隙，此前讨论的无空隙认为是扩张为0，如x0 * w0 + x1 * w1 + x2 * w2，现在扩张设为1，x0 * w0 + x2 * w1 + x4 * w2；这样扩大了receptive field；
 			
   + Pooling layer：
     +将卷积后的activation map进行down sample，从而使之smaller and more manageable(减少参数防止overfit)，但是对于提取到的feature具有破坏性；
@@ -31,8 +31,8 @@
 
 + CNN网络结构：
   + 常见形式：将若干个Conv layer和ReLU交替放在一起，之后紧跟一个Pooling layer，然后过渡成全连接层并得到输出：  
-    *INPUT -> [[CONV -> RELU]*N -> POOL?]*M -> [FC -> RELU]*K -> FC；*
-  + 几个小filter的组合要比单独大filter要好：如使用3个3*3(即第三层在原始图像上感受野为7)的Conv layer(之间交替有非线性激活函数)会比直接在原始图像上用7*7的filter要好：
+    *INPUT -> [[CONV -> RELU] * N -> POOL?] * M -> [FC -> RELU] * K -> FC；*
+  + 几个小filter的组合要比单独大filter要好：如使用3个3 * 3(即第三层在原始图像上感受野为7)的Conv layer(之间交替有非线性激活函数)会比直接在原始图像上用7 * 7的filter要好：
     + Conv Layer和非线性激活层交替可以更好的提取深层次的feature；
     + 使用的参数数量会少于直接用单个filter的情况；
     + 缺点：多次Convolve，反向传播时多个卷积层会占用更多的内存；  
