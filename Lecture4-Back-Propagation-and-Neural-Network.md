@@ -15,6 +15,12 @@
 梯度就可以一点一点的从最后往前传播，直到最终求出对w和x的梯度；  
 通过此种方法可以求解很复杂的函数的梯度，同时我们也不必把函数拆分的特别细，如上图还可以：  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img4.png)  
+  
++ Neural Network：
+  + 一些常见的Neural Activiation Function：  
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img5.png)  
+		
+
 将sigmoid function作为一个node来进行计算；  
   
 + 计算上的细节(一些Calculus上的内容)：  
