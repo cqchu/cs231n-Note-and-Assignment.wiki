@@ -16,5 +16,12 @@
 * **Leaky ReLU**
   * 在负区间也不会饱和，所以不会出现dead neuron；
   * 其一种变种Parameteric ReLU/PReLU：f(x) = max(αx,x)，α也是一个可以学习的参数；
+* **ELU:Exponential Linear Units**
+  * 可以看成ReLU和Leaky ReLU的折中，在负区间构造了一个饱和，认为这样可以对Noise有更好的鲁棒性；
+  * 计算代价提升了许多
+* **MaxOut**
+  * 神经元的参数是正常的两倍；  
+  
+## 数据预处理
 
 
