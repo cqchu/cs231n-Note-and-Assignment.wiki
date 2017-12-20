@@ -3,6 +3,18 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img1.png)
 * **Sigmoid**
   * 已饱和的神经元(输出接近1或0)，此时梯度接近于0，即梯度消失，会使训练很慢，且反向传播时通过链式法则，会使浅层的Neuron梯度也为零，难以训练；
-  * Sigmoid输出全为正数，而考虑**Y** = σ(**W**\***X**+b)，所以dl/dw = (dl/d)
+  * Sigmoid输出全为正数，而考虑**Y** = σ(**W**\***X**+b)，所以d**Y**/d**W** = **X**全为正数；
+  * exp()是compute expensive；
+* **tanh(x)**
+  * 虽然输出有正有负，但是仍然存在神经元饱和现象；
+* **ReLU:Rectified Linear Unit**
+  * 此时在正区间不会出现饱和现象，且计算成本低，所以收敛会比较慢；
+  * 和生物上的神经元更有类似性；
+  * 但是其只能输出非负数；
+  * 其在负区间梯度为0，此时Neuron不会更新，被称为Dead ReLU；
+  * 所以ReLU初始化很重要，一般在初始化中加一点点的正bias，如0.01；
+* **Leaky ReLU**
+  * 在负区间也不会饱和，所以不会出现dead neuron；
+  * 其一种变种Parameteric ReLU/PReLU：f(x) = max(αx,x)，α也是一个可以学习的参数；
 
 
