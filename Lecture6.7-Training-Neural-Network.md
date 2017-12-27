@@ -50,9 +50,12 @@
     * 其就是对于正常Normalization的数据在进行一次scale和shift；
     * 其中γ和β是可以学习的参数，当γ为**X**的标准差，β是**X**的mean，则y_i就等于x_i；
     * 相对于正常的Normalization，其具有更好的灵活性，而Normalization有时可能不太合适；
+    * 在test时，不用专门计算这组batch的mean和std，而是使用一个empirical的值；
     * 优点：
       * 改进了整个网络的梯度流(可能是使训练时，参数收敛的更快)；
       * 允许更大的学习率；
       * 降低了训练对于特定Initialization方式的依赖；
-      * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；
+      * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；  
+  
+## Babysitting the Learning Process
 
