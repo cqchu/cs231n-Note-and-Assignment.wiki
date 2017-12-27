@@ -36,5 +36,17 @@
   * 反向传播时，各层梯度也为0左右；
 * 大一点的随机数：
   * 此时weight较大，很容易导致神经元的饱和现象，导致梯度也为0；
-* Xavier初始化：每一层使用不同方差的高斯分布初始化，以确保输入数据的方差和输出数据的方差差距不大；
+* Xavier初始化：每一层使用不同方差的高斯分布初始化，以确保输入数据的方差和输出数据的方差差距不大；  
+  
+## Batch Normalization
+* 正常的Normalize：
+  * ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img3.png)
+  * 通常归一化是对一组数据的每一维分别进行Normalization，如**X**是N*D的，代表N组数据，D个维度，则分别在每一列上进行归一化；
+  * 通常会在(1)全连接层前(2)卷积层前进行Normalization，但是卷积层一般为了维持数据间的，会在所有的dimension和spatial locations上统一的进行Normalization；
+* Batch Normalization：
+  * 考虑一个tanh激活函数，想通过控制Normalization的方式来控制其输出的饱和度，即调整其自变量的范围；
+  * Batch Normalization算法：  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img4.png)
+    * 其就是对于正常Normalization的数据在进行一次scale和shift；
+    * 其中γ和β是可以学习的参数，当γ为**X**的标准差，β是**
 
