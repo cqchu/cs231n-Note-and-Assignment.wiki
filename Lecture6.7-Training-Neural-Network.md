@@ -57,5 +57,12 @@
       * 降低了训练对于特定Initialization方式的依赖；
       * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；  
   
-## Babysitting the Learning Process
-
+## 
+  
+## NN使用的整体流程
+* 预处理数据；
+* 选择合适的网络结构；
+* 用初始化的model进行一次forward，再加上正则化项进行一次forward，得到两个初始的cost，比对两个值看是否符合预期；
+* 在一个小训练集上进行训练，看能否达到过拟合的效果；
+* 使用真正的数据集，通过validation来选择合适的hyperparameter；
+*
