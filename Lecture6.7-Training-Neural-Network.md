@@ -57,7 +57,12 @@
       * 降低了训练对于特定Initialization方式的依赖；
       * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；  
   
-## 
+## Hyperparameter Optimization
+* 先选择几个粗糙的Hyperparameter的范围，在cross-validation上跑少量次数的训练，确定大概的范围；
+* 在粗糙的范围中随机地选择一些数据，训练更多的次数，观察曲线，进行调整；
+* 所以关键的问题，就是能根据相关曲线判断这些参数应该怎么调整；
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img5.png)
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img6.png)
   
 ## NN使用的整体流程
 * 预处理数据；
