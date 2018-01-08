@@ -25,8 +25,8 @@
   
 ### 2.数据预处理
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img2.png)
-* **Zero Centering**：让所有的数据都减去其均值，这样可以使数据分布在原点附近，CV领域一般用这个就够了；
-* **Normalize**：使数据的各个维度尺度一致，提升梯度下降收敛速度；
+* **Zero Centering**：让所有的数据都减去其均值，这样可以使数据分布在原点附近，数据对于noise更鲁棒，CV领域一般用这个就够了；
+* **Normalize**：使数据的各个维度尺度一致，提升梯度下降收敛速度，同时提高鲁棒性，比如说如果data的值比较大，则weight的一点变化就会造成后面层的较大的改变；
 * **PCA**：进行降维，减少数据的不必要的维度，提升计算效率；
 * **Whitening**  
   
@@ -58,9 +58,9 @@
       * 降低了训练对于特定Initialization方式的依赖；
       * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；  
   
-### 5.Hyperparameter Optimization
+### 5.Hyperparameter Optimization-通过Babysitting Learning(跟踪学习)来做
 * 先选择几个粗糙的Hyperparameter的范围，在cross-validation上跑少量次数的训练，确定大概的范围；
-* 在粗糙的范围中随机地选择一些数据，训练更多的次数，观察曲线，进行调整；
+* 在粗糙的范围中随机地(而非均匀的)选择一些数据，训练更多的次数，观察曲线，进行调整；
 * 所以关键的问题，就是能根据相关曲线判断这些参数应该怎么调整；
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img5.png)
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img6.png)
