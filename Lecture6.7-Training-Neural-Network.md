@@ -70,5 +70,18 @@
 * 选择合适的网络结构；
 * 用初始化的model进行一次forward，再加上正则化项进行一次forward，得到两个初始的cost，比对两个值看是否符合预期；
 * 在一个小训练集上进行训练，看能否达到过拟合的效果；
-* 使用真正的数据集，通过validation来选择合适的hyperparameter；
+* 使用真正的数据集，通过validation来选择合适的hyperparameter；  
+  
+## 其他的训练算法
+### 1.传统SGD的缺点
+* 权值矩阵**W**的各个维度的值的尺度差距比较大，从而导致下降过程中比较曲折；  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img7.png)
+* 存在局部极值点，以及鞍点(梯度为0的点，导致停止更新)，事实上高维空间中，局部极值点的影响并不太大，反而是鞍点容易导致训练的停止；
+* SGD由于其随机性(stochastic)，也会导致下降过程比较曲折；
+### 2.Momentum
+* 基本的Momentum
+  * ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img8.png)
+  * 这样即使在鞍点/局部极小值点，梯度为0或接近0，凭借着Momentum都可以越过这个点(想象一个小球从山上滑下，到了一个小凹坑中，凭借着其下降过程的初速度，也可以越过这个小凹坑)
+  * 通常设初始的v_t为0，即v_0 = 0，则v_1 = 0+ᐁf(x_0) = ᐁf(x_0)，v_2 = ρᐁf(x_0) + ᐁf(x_1)，即v_t是这次梯度和此前梯度的带权的向量加法，这就是Momentum的实质(沿先前梯度方向获得速度，当前梯度改变速度方向和值)；
+* Nesterov Momentum
 
