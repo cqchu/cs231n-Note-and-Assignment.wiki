@@ -1,5 +1,5 @@
 ## NN训练中的一些要素
-### Activation Functions
+### 1.Activation Functions
 常见的一些激活函数  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img1.png)
 * **Sigmoid**
@@ -23,14 +23,14 @@
 * **MaxOut**
   * 神经元的参数是正常的两倍；  
   
-### 数据预处理
+### 2.数据预处理
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img2.png)
 * **Zero Centering**：让所有的数据都减去其均值，这样可以使数据分布在原点附近，CV领域一般用这个就够了；
 * **Normalize**：使数据的各个维度尺度一致，提升梯度下降收敛速度；
 * **PCA**：进行降维，减少数据的不必要的维度，提升计算效率；
 * **Whitening**  
   
-### 权值初始化
+### 3.权值初始化
 * 全设为0：此时所有神经元输出一样，梯度也是一样，更新方式也是一样，所以训练最终得到的神经元也是一样的；
 * 一组小随机数：如使用Zero-mean，0.01标准差的高斯分布
   * 此时数据前向传播时，每一层的数据mean为0左右，activation输出为0，标准差不停缩小直到0；
@@ -39,7 +39,7 @@
   * 此时weight较大，很容易导致神经元的饱和现象，导致梯度也为0；
 * Xavier初始化：每一层使用不同方差的高斯分布初始化，以确保输入数据的方差和输出数据的方差差距不大；  
   
-### Batch Normalization
+### 4.Batch Normalization
 * 正常的Normalize：
   * ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img3.png)
   * 通常归一化是对一组数据的每一维分别进行Normalization，如**X**是N*D的，代表N组数据，D个维度，则分别在每一列上进行归一化；
@@ -58,7 +58,7 @@
       * 降低了训练对于特定Initialization方式的依赖；
       * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；  
   
-### Hyperparameter Optimization
+### 5.Hyperparameter Optimization
 * 先选择几个粗糙的Hyperparameter的范围，在cross-validation上跑少量次数的训练，确定大概的范围；
 * 在粗糙的范围中随机地选择一些数据，训练更多的次数，观察曲线，进行调整；
 * 所以关键的问题，就是能根据相关曲线判断这些参数应该怎么调整；
