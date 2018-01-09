@@ -86,10 +86,15 @@
 * Nesterov Momentum  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img9.png)
   * **但具体为什么这么做原因还不知道，说是不会像基本的momentum算法那样剧烈的改变正常SGD的轨迹**
-### 3.AdaGrad和RMSProp  
+### 3.AdaGrad, RMSProp, Adam  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img10.png)
 * AdaGrad：
   * 考虑各个方向的梯度值数量级存在差距，通过累加历次的平方能够平衡/减小各个方向的值的差距：这个方向梯度一直比较小，累加的和就比较小，则dx就除以一个相对小的值，得到的结果相对dx较大，反之则会除以一个比较大的值，结果恰恰相反；
   * 当迭代次数很大时，grad_squared进过很多次的累加，会非常大，导致dx/(np.sqrt(grad_squared))接近0，x基本停止更新，尤其是遇到局部极小值；
+  * 加上的1e-7是为了防止除以0；
 * RMSProp：
   * 考虑到AdaGrad的缺点，设置了一个decay参数进行加权相加；
+* Adam:  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img11.png)
+  * 本质是将Momentum和RMSProp结合起来，其中first_moment就是Momentum项，second_moment就是RMSProp项；
+  * 至于first/second_unbias是为了解决这个问题：初始时first_moment=second_moment=0，第一次迭代后first_moment为0极大值
