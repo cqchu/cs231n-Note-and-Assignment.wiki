@@ -64,6 +64,11 @@
 * 所以关键的问题，就是能根据相关曲线判断这些参数应该怎么调整；
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img5.png)
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img6.png)
+
+### 6.学习率衰减
+* 通常也可以设置学习率随时间衰减，如lr = lr_0 * exp(-kt), 或者lr = lr_0 / (1+kt)；
+* 通常会在Momentum当中使用学习率衰减，而在Adam中用的相对较少；
+* 第一次训练时不要设置衰减率，先就用正常的学习率跑一跑，观察一下结果；
   
 ## NN使用的整体流程
 * 预处理数据；
@@ -98,3 +103,11 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img11.png)
   * 本质是将Momentum和RMSProp结合起来，其中first_moment就是Momentum项，second_moment就是RMSProp项；
   * ***至于first/second_unbias是为了解决这个问题：初始时first_moment=second_moment=0，第一次迭代后first_moment为0？？？？***
+  * 通常beta1=0.9, beta2=0.999, lr=0.001
+### 4.高阶优化
+* 传统的梯度下降是沿当前点的一阶近似的方向(即梯度的方向，切线)进行移动
+* 现在考虑二阶微分，即用一个二次函数拟合这一条曲线，以此二次函数的最小值点作为此次位置更新的终点，这种即使用了牛顿法;  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img12.png)  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img13.png)
+* 但是Hessian矩阵所占空间非常大，对于深度学习来说，会很占空间；
+* 此外还有一系列的Quasi-Newton methods，如BFGS，L-BFGS等，但是这些方法通常在full batch上运行的很好，在mini batch上运行效果一般；
