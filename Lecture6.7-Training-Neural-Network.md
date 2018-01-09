@@ -97,4 +97,4 @@
 * Adam:  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img11.png)
   * 本质是将Momentum和RMSProp结合起来，其中first_moment就是Momentum项，second_moment就是RMSProp项；
-  * 至于first/second_unbias是为了解决这个问题：初始时first_moment=second_moment=0，第一次迭代后first_moment为0极大值
+  * ***至于first/second_unbias是为了解决这个问题：初始时first_moment=second_moment=0，第一次迭代后first_moment为0？？？？***
