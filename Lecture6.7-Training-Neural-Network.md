@@ -114,7 +114,8 @@
   * 通常beta1=0.9, beta2=0.999, lr=0.001
 ### 4.高阶优化-基于牛顿法
 * 传统的梯度下降是沿当前点的一阶导数(梯度)近似的方向(切线)进行移动
-* 现在考虑二阶导数(Hessian矩阵)，即用一个二次函数拟合这一条曲线，以此二次函数的最小值点作为此次位置更新的终点;  
+* 现在考虑二阶导数(Hessian矩阵)，即用一个二次函数拟合这一条曲线，以此二次函数的最小值点作为此次位置更新的终点;
+* 此时无需学习率；  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img12.png)  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img13.png)
 * 但是Hessian矩阵所占空间非常大，对于深度学习来说，会很占空间；
