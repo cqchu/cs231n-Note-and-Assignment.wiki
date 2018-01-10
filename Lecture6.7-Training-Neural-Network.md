@@ -4,7 +4,7 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img1.png)
 * **Sigmoid**
   * 已饱和的神经元(输出接近1或0)，此时梯度接近于0，即梯度消失，会使训练很慢，且反向传播时通过链式法则，会使浅层的Neuron梯度也为零，难以训练；
-  * Sigmoid输出全为正数，而考虑**Y** = σ(**W**\***X**+b)，所以d**Y**/d**W** = **X**全为正数；
+  * Sigmoid输出全为正数，而考虑**Y** = σ(**W**\***X**+b)，所以d**Y**/d**W** = **X**全为正数，反向传播经过时梯度的符号不会改变；
   * exp()是compute expensive；
 * **tanh(x)**
   * 虽然输出有正有负，但是仍然存在神经元饱和现象；
