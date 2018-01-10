@@ -122,10 +122,18 @@
 常见的有lecture2-3所说的L1, L2, Elastic Net(L1+L2)正则化，但神经网络中也有一些自己专有的方法
 * Dropout
   * 基本做法：在每一次前向传播时，随机地使网络中一些层(通常是全连接层，有时也会让卷积层某个filter对应的Channel全输出0)的一部分Nruron(通常50%)全输出0，就像这些节点被删了一样，但是这样每次更新只会更新一半的神经元，使训练变慢：
-![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img14.png)
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img14.png)  
+还有一种dropout connect，就是随即删除连接前后神经元的边(权值)，本质和正常的dropout是一样的；
   * 原因：
     * 一种解释是Dropout就是一种Model Ensemble方法，可能相关model间共享一部分参数；
     * 还有一种解释是：强迫网络拥有更强的表达能力。即删除了一部分神经元输出的特征，还能获得想要的结果(redundant representation)，避免特征之间的co-adaptation导致的过拟合；
   * 测试：
     * 某一层的前向传播：**y** = Σp_z\*f_z(**X**, **W**, z) =drop_rate\*f(**X**, **W**)，z为一种dropout删除节点的一种情况，p_z是这种情况出现的概率，f_z是带有dropout的前向传播，f是不带有dropout的前向传播，drop_rate是dropout时这层删除的节点比例；
     * Inverted dropout：正常测试时需要dropout的层会乘以drop_out，为了提高测试时效率，在训练时除以drop_rate，则训练得到的**W**就相当于已经乘过drop_out了，测试时就无需再乘以这个缩放参数；
+* 正则化的一般思路：
+  * **其实质就是在网络中添加某种随机性**
+    * dropout随机删除一些neuron
+    * batch normalization在数据中添加一些噪声
+    * data augmentation(数据增强)，如对一幅图片的label不变，而对图片本身翻转，添加噪声，修改颜色，crop size等等
+    * Fractional Max Pooling，并不是在2*2的window内进行pooling；
+    * Stochastic Depth，训练时随机删除网络的一些层
