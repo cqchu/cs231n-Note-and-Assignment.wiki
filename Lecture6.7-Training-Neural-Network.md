@@ -98,7 +98,7 @@
 * Nesterov Momentum  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img9.png)
   * 参数向量位于某个位置时，动量部分（忽视带梯度的第二个部分）会通过ρ\*v稍微改变参数向量
-  * 此时使用未来的近似位置x + mu * v处来计算梯度，看做是“向前看”；
+  * 此时使用未来的近似位置x + ρ\*v处来计算梯度，看做是“向前看”；
 ### 3.AdaGrad, RMSProp, Adam  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img10.png)
 * AdaGrad：
