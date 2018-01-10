@@ -21,7 +21,9 @@
   * 可以看成ReLU和Leaky ReLU的折中，在负区间构造了一个饱和，认为这样可以对Noise有更好的鲁棒性；
   * 计算代价提升了许多
 * **MaxOut**
+  * ReLU和leaky ReLU就是Maxout的特殊情况
   * 神经元的参数是正常的两倍；  
+通常的习惯是一个网络中只使用一种激活函数；  
   
 ### 2.数据预处理
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img2.png)
