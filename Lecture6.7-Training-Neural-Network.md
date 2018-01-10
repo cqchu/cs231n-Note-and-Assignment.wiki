@@ -110,4 +110,11 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img12.png)  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img13.png)
 * 但是Hessian矩阵所占空间非常大，对于深度学习来说，会很占空间；
-* 此外还有一系列的Quasi-Newton methods，如BFGS，L-BFGS等，但是这些方法通常在full batch上运行的很好，在mini batch上运行效果一般；
+* 此外还有一系列的Quasi-Newton methods，如BFGS，L-BFGS等，但是这些方法通常在full batch上运行的很好，在mini batch上运行效果一般；  
+  
+## Generalization(避免过拟合)
+### 1.Model Ensembles
+* 训练多个独立的模型，然后将对其权值**W**，偏置**b**求均值，用于测试，一般会得到2%的性能提升；
+* 训练一个模型时记录其多个snapshot，测试时将这些snapshot求均值；
+* Cyclic Learning rate：训练一个模型时，每迭代多少次，就显著的改变一次learning rate，记录以下snapshot，这样学习率一会大一会小，可能会到达模型中不同的局部极小值点，将这些model进行融合；
+* Polyak averaging，一次训练得到的多个snapshot使用一个带指数权的平均；
