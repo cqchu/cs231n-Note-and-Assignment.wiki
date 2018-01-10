@@ -18,12 +18,11 @@
   
 + Neural Network：
   + 一些常见的Neural Activiation Function：  
-    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img5.png)  
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img6.png)  
   + 将神经网络等效成矩阵乘法，如一个三层的网络：s = W3\*max(0, W2\*max(0, W1\*x))，其中max()是非线性的激活函数，这是神经网络与线性分类器的最大的区别，W1, W2, W3是每一层的权值；
-		
 
 将sigmoid function作为一个node来进行计算；  
   
 + 计算上的细节(一些Calculus上的内容)：  
   + Computation Graph中的一个Node往往有多个输入多个输出(常写成vector的形式)  
-    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img6.png)
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img5.png)
