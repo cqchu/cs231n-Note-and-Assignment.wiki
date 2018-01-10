@@ -9,4 +9,7 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture2-3/img2.png)  
   
 + 一些常见的正则化方法：
-  + ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture2-3/img3.png)
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture2-3/img3.png)
+  + L2正则化可以视为它对于大数值的权重向量进行严厉惩罚，倾向于更加分散的权重向量(分散的小数字)，通常效果好于L1；
+  + L1正则化会使权重向量在最优化的过程中变得稀疏（即非常接近0），即最终网络使用的是输入数据的稀疏子集，对于噪音输入则几乎不变；
+  + 最大范式约束(Maxnorm constraints),给网络中每个权值向量设置量级上限，并使用投影梯度下降；
