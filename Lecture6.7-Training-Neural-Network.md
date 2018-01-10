@@ -137,3 +137,5 @@
     * data augmentation(数据增强)，如对一幅图片的label不变，而对图片本身翻转，添加噪声，修改颜色，crop size等等
     * Fractional Max Pooling，并不是在2*2的window内进行pooling；
     * Stochastic Depth，训练时随机删除网络的一些层
+## 迁移学习(Transfer Learning)
+  * 其是为了解决数据集不够大的问题，如CV领域很多都会现用ImageNet classification task来pre-train网络，收敛后根据实际需要调整网络，并用pre-train的model中init新网络中的前面若干层，再用自己的数据集进行fine-tuning后面调整后的相关层，此时会很快收敛；
