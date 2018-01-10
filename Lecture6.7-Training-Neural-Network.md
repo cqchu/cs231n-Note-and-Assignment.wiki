@@ -136,7 +136,7 @@
     * 还有一种解释是：强迫网络拥有更强的表达能力。即删除了一部分神经元输出的特征，还能获得想要的结果(redundant representation)，避免特征之间的co-adaptation导致的过拟合；
   * 测试：
     * 某一层的前向传播：**y** = Σp_z\*f_z(**X**, **W**, z) =drop_rate\*f(**X**, **W**)，z为一种dropout删除节点的一种情况，p_z是这种情况出现的概率，f_z是带有dropout的前向传播，f是不带有dropout的前向传播，drop_rate是dropout时这层删除的节点比例；
-    * Inverted dropout：正常测试时需要dropout的层会乘以drop_out，为了提高测试时效率，在训练时除以drop_rate，则训练得到的**W**就相当于已经乘过drop_out了，测试时就无需再乘以这个缩放参数；
+    * Inverted dropout：正常测试时需要dropout的层会乘以drop_out，为了提高测试时效率，在训练时除以drop_rate，则训练得到的**W**就相当于已经乘过drop_out了，测试时就无需再乘以这个缩放参数；且无论是否使用dropout，预测的代码都可以保持不变；
 * 正则化的一般思路：
   * **其实质就是在网络中添加某种随机性**
     * dropout随机删除一些neuron
