@@ -97,7 +97,8 @@
   * 模拟物理过程中，梯度(加速度)只影响速度，速度影响位置，ρ即摩擦力对于此前速度的值的影响；
 * Nesterov Momentum  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img9.png)
-  * **但具体为什么这么做原因还不知道，说是不会像基本的momentum算法那样剧烈的改变正常SGD的轨迹**
+  * 参数向量位于某个位置时，动量部分（忽视带梯度的第二个部分）会通过ρ\*v稍微改变参数向量
+  * 此时使用未来的近似位置x + mu * v处来计算梯度，看做是“向前看”；
 ### 3.AdaGrad, RMSProp, Adam  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img10.png)
 * AdaGrad：
