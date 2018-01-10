@@ -23,10 +23,11 @@
 通过此种方法可以求解很复杂的函数的梯度，同时我们也不必把函数拆分的特别细，如上图还可以：  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img4.png)  
 将sigmoid function作为一个node来进行计算；  
-  
-+ Neural Network：
-  + 一些常见的Neural Activiation Function：  
-    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture4/img6.png)  
+  + 梯度检查：
+    + 即使用解析梯度(反向传播得到)和数值梯度:(f(x+h)-f(x-h))/2h，然后使用相对误差来比较：d = (grad_1-grad_2)/max(|grad_1|, |grad_2|)；
+    + 通常d的什么值算比较好视具体层来定，浅层1e-7以下才算比较好，而深层1e-2可能就认为还不错了；
+    + 注意此过程中涉及到的很多值都非常小，注意计算梯度步长h的设置，不要使计算结果超过浮点数能表示的范围；
+    + 目标函数不可导点通常d会比较大；
   
 + 计算上的细节(一些Calculus上的内容)：  
   + Computation Graph中的一个Node往往有多个输入多个输出(常写成vector的形式)  
