@@ -29,8 +29,11 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img2.png)
 * **Zero Centering**：让所有的数据都减去其均值，这样可以使数据分布在原点附近，数据对于noise更鲁棒，CV领域一般用这个就够了；
 * **Normalize**：使数据的各个维度尺度一致，提升梯度下降收敛速度，同时提高鲁棒性，比如说如果data的值比较大，则weight的一点变化就会造成后面层的较大的改变；
-* **PCA**：进行降维，减少数据的不必要的维度，提升计算效率；
-* **Whitening**  
+* **PCA**：首先进行zero centering，再计算数据的协方差矩阵，再去除数据的相关性(Decorrelate)，之后使用SVD进行降维，减少数据的不必要的维度，提升计算效率；
+* Whitening：对Decorrelate后的数据在每个维度上除以数据的特征值，进行归一化：XWhite = Xrot/np.sqrt(S + 1e-5)。
+白化的缺点在于可能会夸大数据中的噪声。  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img15.png)
+* **HINT**：预处理策略只能在训练集数据上进行计算，算法训练完毕后再应用到验证集或者测试集上。如先计算整个数据集图像的均值然后每张图片都减去平均值，最后将整个数据集分成训练/验证/测试集，这个做法是错误的。
   
 ### 3.权值初始化
 * 全设为0：此时所有神经元输出一样，梯度也是一样，更新方式也是一样，所以训练最终得到的神经元也是一样的；
