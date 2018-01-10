@@ -66,8 +66,9 @@
       * 可以视为一种regularization的方式，因为batch normalization中对于一个输入**X**，经过处理后数据就不确定，就相当于添加了一些数据的抖动；  
   
 ### 5.Hyperparameter Optimization-通过Babysitting Learning(跟踪学习)来做
+* 最好使用一个合理的验证集而非交叉验证；
 * 先选择几个粗糙的Hyperparameter的范围，在cross-validation上跑少量次数的训练，确定大概的范围；
-* 在粗糙的范围中随机地(而非均匀的)选择一些数据，训练更多的次数，观察曲线，进行调整；
+* 在粗糙的范围(相同数量级，或者指数变化的数据集)中随机地(而非均匀的)选择一些数据，训练更多的次数，观察曲线，进行调整；
 * 所以关键的问题，就是能根据相关曲线判断这些参数应该怎么调整；
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img5.png)
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img6.png)
@@ -85,7 +86,7 @@
 * 使用真正的数据集，通过validation来选择合适的hyperparameter；  
   
 ## 其他的训练算法
-![](http://cs231n.github.io/assets/nn3/opt2.gif)
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/gif1.gif)
 ### 1.传统SGD的缺点
 * 权值矩阵**W**的各个维度的值的尺度差距比较大，从而导致下降过程中比较曲折；  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img7.png)
