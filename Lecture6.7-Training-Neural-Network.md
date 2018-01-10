@@ -119,3 +119,13 @@
 * Cyclic Learning rate：训练一个模型时，每迭代多少次，就显著的改变一次learning rate，记录以下snapshot，这样学习率一会大一会小，可能会到达模型中不同的局部极小值点，将这些model进行融合；
 * Polyak averaging，一次训练得到的多个snapshot使用一个带指数权的平均；
 ### 2.Regularization
+常见的有lecture2-3所说的L1, L2, Elastic Net(L1+L2)正则化，但神经网络中也有一些自己专有的方法
+* Dropout
+  * 基本做法：在每一次前向传播时，随机地使网络中一些层(通常是全连接层，有时也会让卷积层某个filter对应的Channel全输出0)的一部分Nruron(通常50%)全输出0，就像这些节点被删了一样，但是这样每次更新只会更新一半的神经元，使训练变慢：
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture6-7/img14.png)
+  * 原因：
+    * 一种解释是Dropout就是一种Model Ensemble方法，可能相关model间共享一部分参数；
+    * 还有一种解释是：强迫网络拥有更强的表达能力。即删除了一部分神经元输出的特征，还能获得想要的结果(redundant representation)，避免特征之间的co-adaptation导致的过拟合；
+  * 测试：
+    * 某一层的前向传播：**y** = Σp_z\*f_z(**X**, **W**, z) =drop_rate\*f(**X**, **W**)，z为一种dropout删除节点的一种情况，p_z是这种情况出现的概率，f_z是带有dropout的前向传播，f是不带有dropout的前向传播，drop_rate是dropout时这层删除的节点比例；
+    * Inverted dropout：正常测试时需要dropout的层会乘以drop_out，为了提高测试时效率，在训练时除以drop_rate，则训练得到的**W**就相当于已经乘过drop_out了，测试时就无需再乘以这个缩放参数；
