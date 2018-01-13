@@ -24,3 +24,14 @@
 ### PyTorch
 * 其有三个基本元素：Tensor，就是运行在GPU中的数组；Variable，计算图中的一个节点，如activition_1 = w1\*x1 + b1；Module，即神经网络中的一层，由各种权值之类的组成；
 * 其他的整体和收工用Numpy写的区别不大，不过是运行在GPU上；
+* PyTorch中有一个高层的集成库.nn，还有一个可视化工具Visdom；
+### Static Graphs/Dynamic Graphs
+* TensorFlow这种事先定义好一张计算图，之后运行时往这张图内填数据的是静态图，PyTorch这种直接运行的是动态图；
+* 静态图实现结构已确定好，运行时可以做更深层次的优化，而动态图更符合我们传统的编程习惯，更简单直接，而且动态图更适合RNN，Recursive Network，Modular Networks等网络的实现；
+### Caffe/Caffe2
+* Caffe是用C++实现的，有python和matlab的接口，在工业界应用的更广泛；
+* 通常通过两个prototxt来构建网络：
+  * train.prototxt：配置神经网络每一层的参数；
+  * solover.prototxt：设置网络训练时的一些总体的参数，如学习率，迭代次数等等；
+* 使用编译生成的caffe.bin来训练；
+* Caffe还有很多已经预训练好的model；
