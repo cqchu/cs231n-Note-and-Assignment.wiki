@@ -17,3 +17,10 @@
   * 让使用者可以很容易的得到computational graphs的各个节点的梯度；
   * 使程序可以在GPU上高效的并行运行；
 ### TensorFlow
+* 其基本结构是定义一个计算图，就像一个函数一样，底下使用:with tf.Session() as sess网上面定义的computational graph中填值，进行计算；
+* 注意numpy必需在CPU运行，所以使用Numpy数据类型会存在RAM上，为了解决这个问题，TensorFlow使用Variable类型来定义存在显存上的变量；
+* TensorFlow上还有一些更高级的库/封装，集成了各种，Loss函数，优化器等NN中常见组件，注意根据需要使用；
+* TensorFlow有一个可视化的Debug工具:TensorBoard，可以用于显示训练中诸如loss等值
+### PyTorch
+* 其有三个基本元素：Tensor，就是运行在GPU中的数组；Variable，计算图中的一个节点，如activition_1 = w1\*x1 + b1；Module，即神经网络中的一层，由各种权值之类的组成；
+* 其他的整体和收工用Numpy写的区别不大，不过是运行在GPU上；
