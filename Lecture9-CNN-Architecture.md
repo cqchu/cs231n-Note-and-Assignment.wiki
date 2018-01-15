@@ -18,7 +18,7 @@
 ## GoogLeNet
 GoogLeNet的网络很复杂，此处只给出模糊的简图，具体的参见[论文原文](https://arxiv.org/pdf/1409.4842.pdf)
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img4.png)
-* 共有22层，同时通过使用Inception module以及避免使用FC layer，GoogLeNet相比于AlexNet和VGG减少了大量的参数；
+* 共有22层，同时通过使用Inception module以及最后使用AveragePool避免使用FC layer，GoogLeNet相比于AlexNet和VGG减少了大量的参数；
 * Inception Module(Network within a Network)
   * Naive Inception Module  
   ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img5.png)
@@ -38,6 +38,7 @@ GoogLeNet的网络很复杂，此处只给出模糊的简图，具体的参见[�
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img7.png)
   * 传统CNN根据输入直接计算输出:H(x)，现在假设输出:H(x) = F(x) + x，F(x)是这个子网络中计算出来的residual，x是子网络输入处直接传过来的。作者认为计算H(x)相对x的Δ：F(x)，比直接计算H(x)要易于优化；
   * ResNet看起来很深，但是实际网络中，其是各种深度的网络的并行组合(有向无环图)，虽然ResNet最大深度很深，但是实际上运行时其中大部分是处于中间深度的并行的网络；
+  * 反向传播到H(x) = F(x) + x时，梯度会通过两个路径往回传，其中x路径，梯度会直接传回去，解决了梯度消失的问题；
   ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img8.png)
 * 结构上的说明：
   * ResNet中每一个residual block由两个3\*3的conv layers构成；但为了计算的高效，ResNet也使用了类似于GoogLeNet bottleneck的结构(见上图)；
