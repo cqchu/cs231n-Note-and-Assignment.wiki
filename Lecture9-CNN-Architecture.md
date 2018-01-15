@@ -37,9 +37,16 @@ GoogLeNet的网络很复杂，此处只给出模糊的简图，具体的参见[�
 * ResNet解决思想：
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img7.png)
   * 传统CNN根据输入直接计算输出:H(x)，现在假设输出:H(x) = F(x) + x，F(x)是这个子网络中计算出来的residual，x是子网络输入处直接传过来的。作者认为计算H(x)相对x的Δ：F(x)，比直接计算H(x)要易于优化；
-  * ResNet看起来很深，但是实际网络中，其是各种深度的网络的并行组合，虽然ResNet最大深度很深，但是实际上运行时其中大部分是处于中间深度的并行的网络；
+  * ResNet看起来很深，但是实际网络中，其是各种深度的网络的并行组合(有向无环图)，虽然ResNet最大深度很深，但是实际上运行时其中大部分是处于中间深度的并行的网络；
   ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img8.png)
 * 结构上的说明：
   * ResNet中每一个residual block由两个3\*3的conv layers构成；但为了计算的高效，ResNet也使用了类似于GoogLeNet bottleneck的结构(见上图)；
   * 每过若干个residual block会double一下filter的个数并且以stride 2来downsample/pool；
-  * 在网络开始处还额外有一个conv layer，在网络结束处有一个FC layer以映射到1000个分类，此外无其他FC layer；
+  * 在网络开始处还额外有一个conv layer，在网络结束处有一个FC layer以映射到1000个分类，此外无其他FC layer；  
+  
+## 一些其他网络
+* Network in Network -- 提出了ResNet和GoogLeNet中使用的bottleneck；
+* Identity Mappings in ResNet，Wide ResNet，ResNeXT，Stochastic Depth -- 对ResNet的改进；
+* FractalNet：和ResNet类似，也是将浅层网络转化为深层网络(有向无环图)，只是此处没使用残差；
+* DenseNet：网络并非像传统CNN一样是串行的，也是一个有向无环图；
+* SqueezeNet：并非研究怎么增加正确率，而是想办法压缩网络模型；
