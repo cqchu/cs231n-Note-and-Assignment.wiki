@@ -29,5 +29,17 @@ GoogLeNet的网络很复杂，此处只给出模糊的简图，具体的参见[�
     * 使用1\*1的kernel来对feature map上每一个像素各个channel的特征值进行线性组合，降低计算复杂度；
     * 由于同时并行的使用多个并行的kernel，存在信息的冗余所以使用1\*1的kernel不至于造成很严重的信息丢失，但这大大的减小了计算量；
 * GoogLeNet中使用了3个softmax作为输出，其中前两个输出作为第三个的辅助，其存在的主要意义在于帮助训练：因为最末端softmax loss产生的梯度反向传播到最前端时，梯度值已基本接近0，训练十分缓慢，所以在靠前的位置添加两个输出帮助训练(具体输出的融合参见论文)
-
+  
 ## ResNet
+* 产生原因：
+  * 理论上网络层次越深，可以表达更复杂的模型，得到的效果应该会越好，最起码不会比浅层网络差(把更深的网络中有些层参数设的和浅层网络一样，有些层设为恒等映射，即可和浅层网络等价)；
+  * 但实际中，在之前的一些CNN网络结构上进一步添加卷积层，反而会导致性能的降低。目前普遍认为这是一个优化问题，即深层网络比浅层网络更难优化(梯度消失等)；
+* ResNet解决思想：
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img7.png)
+  * 传统CNN根据输入直接计算输出:H(x)，现在假设输出:H(x) = F(x) + x，F(x)是这个子网络中计算出来的residual，x是子网络输入处直接传过来的。作者认为计算H(x)相对x的Δ：F(x)，比直接计算H(x)要易于优化；
+  * ResNet看起来很深，但是实际网络中，其是各种深度的网络的并行组合，虽然ResNet最大深度很深，但是实际上运行时其中大部分是处于中间深度的并行的网络；
+  ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture9/img8.png)
+* 结构上的说明：
+  * ResNet中每一个residual block由两个3\*3的conv layers构成；但为了计算的高效，ResNet也使用了类似于GoogLeNet bottleneck的结构(见上图)；
+  * 每过若干个residual block会double一下filter的个数并且以stride 2来downsample/pool；
+  * 在网络开始处还额外有一个conv layer，在网络结束处有一个FC layer以映射到1000个分类，此外无其他FC layer；
