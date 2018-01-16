@@ -18,4 +18,14 @@
     * 使用mini-batch的思想，如每100个time step进行一次Gradient Descent；
   * Interpretable cells in neuron vector
     * 通过可视化，可以发现hidden layer的向量中，不同的维度往往代表不同的语义信息，如有的维度表示距离左引号出现已有多少个字符，是否该添加右引号等；
- 
+## RNN在CV领域的应用
+* 图像标注(输入一张图片，输出对这幅图片的文字描述)
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img4.png)
+  * 先将图片输入一个去除了最终分类层的CNN，得到一个4096维特征向量，将此特征向量乘以一个权值**Wih**后输入RNN中；
+  * 此时令X0处为<START>token，当RNN输出<END>token时结束，上一个time step的输出作为下一个time step的输入；
+* Image caption with attention(生成图片描述的不同词汇时，模型的注意力在词汇对应的图像的那个区域)
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img5.png)
+  * 向CNN中输入一张图片，输出L\*D的feature，其中每一个1\*D都认为是一个location的feature，一共L个location；
+  * 除了h0以外，每一个time step都会有两个输出：a_i+1用于生成此时model的注意力的位置，d_i是model输出的单词表的分布，即什么单词；
+  * 每个a_i会和初始的Features进行Weighted Combination以生成注意力的分布；
+  * 关于Attention的应用还有：Visual Question Answering/看图答题；
