@@ -6,8 +6,12 @@
   * Many to Many类型(如每个time step都有输入和输出)：
     ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img2.png)
     * 其中h_0一般是0，所有地方共用一个**W**，loss是所有输出上的loss的总和；
+    * 此外还有其他诸如many to one(Encode，只保留最后一个输出y，其余输出都删掉)，one to many(Decode，保留上图中X1，其余输入都删掉)，多hidden layer RNN等基于RNN的模型；
+  * RNN梯度流：
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img6.png)
+    * 如上图，一个Loss的梯度反向传播：dL_i/dh_t-1 = (dL/dh_t) \* **W**，所以返回到起始处时，多次乘以**W**；  
+      如果**W**的最大的singular value > 1，则容易导致梯度爆炸，反之会导致梯度消失；
     * 反向传播时，按照计算图 dL/d**W** 就是L沿每个输出的loss如L1等方向传播回去得到的梯度的值的和；
-  * 此外还有其他诸如many to one(Encode，只保留最后一个输出y，其余输出都删掉)，one to many(Decode，保留上图中X1，其余输入都删掉)
 ## RNN在文本预测方面的应用
   * 基本框架：
   ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img3.png)
