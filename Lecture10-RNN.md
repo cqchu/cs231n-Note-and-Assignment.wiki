@@ -1,4 +1,4 @@
-## RNN(vallia)
+## RNN(vanilla)
   * 基本结构：
     ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img1.png)
     * 如图，由上一时刻(time step)的hidden layer输出(Hidden state)和这一时刻输入来决定这一时刻的输出，其中每个时刻所使用的权值参数是一样的；
@@ -10,7 +10,7 @@
   * RNN梯度流：
     ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture10/img6.png)
     * 如上图，一个Loss的梯度反向传播：dL_i/dh_t-1 = (dL/dh_t) \* **W**，所以返回到起始处时，多次乘以**W**；  
-      如果**W**的最大的singular value > 1，则容易导致梯度爆炸(当梯度的范数大于一个阈值时，缩放当前梯度来解决)，反之会导致梯度消失(修改RNN结构如LSTM来解决)；
+      如果**W**的最大的singular value > 1，则容易导致梯度爆炸(当梯度的范数大于一个阈值时，缩放当前梯度来解决)，反之会导致梯度消失(修改RNN结构如LSTM, GRU来解决)；
     * 反向传播时，按照计算图 dL/d**W** 就是L沿每个输出的loss如L1等方向传播回去得到的梯度的值的和；
 ## RNN在文本预测方面的应用
   * 基本框架：
