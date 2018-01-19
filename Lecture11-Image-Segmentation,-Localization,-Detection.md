@@ -7,4 +7,4 @@
     * 只是节选了很小的区域，图片中的context information并没有被充分利用
     * 这些小区域中很多像素是重叠的，在送入CNN计算时有很多像素被重复计算，使计算效率低下
     * 这些问题造就了FCN的出现
-* [FCN方法](https://github.com/cqchu/Object-Detection-and-Segmentation/wiki/5.FCN)
+* [FCN方法](https://github.com/cqchu/Object-Detection-and-Segmentation/wiki/5.FCN) - 见链接
