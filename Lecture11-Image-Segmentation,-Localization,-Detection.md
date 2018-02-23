@@ -1,3 +1,8 @@
+## CV一些主要任务
+* Classification：输入一张图片，指出图片中主要object的所属类别
+* Semantic segmentation：输入一张图片，将图片中若干个主要类别的object及背景分别染色标记(精确到像素)；
+* Object Detection：将图片中主要的object用bounding box标记出来，并指出所属类别；
+* Instance Segmentation：对图片中每一个object进行染色，同种类别的不同个体也进行区分；
 ## Semantic Segmentation
 * 传统方法 - sliding window
   * 具体方法：
