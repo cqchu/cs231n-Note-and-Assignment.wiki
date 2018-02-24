@@ -9,3 +9,8 @@
   * 以AlexNet的4096维特征向量为例，先给他降维(PCA or t-SNE)到2维并显示到2维坐标系内，上图是Mnist的可视化，每一个点对应一张测试图片，可以看出，不同数值图片对应的feature聚集在不同的区域；
   * 其他更多类型的图片，也可以将4096维feature降到2维作为坐标，然后将原图片作为点放到二维坐标系中相应位置，观察相近位置的图片的关系，参见[此网页](http://cs.stanford.edu/people/karpathy/cnnembed/)；
 ## 一些应用
+* Maximally Activating Patches:将大量的图片送入CNN中，观察其某一conv layer的一个filter的输出值，将对应较大输出(activation)的图片列举出来，可以发现这个filter对于什么样的特征比较敏感；
+* Occlusion Experiments：将原始图片中一个windows使用图片的像素均值来代替，看看分类score的变化，在整张图片上滑动这个window，知道原图片中哪些部分对于分类是至关重要的；
+* Saliency Maps：计算分类score对于原图片中每一个像素的梯度，梯度大的地方说明这个像素对于分类比较重要，此种方法也可以用来做Segmentation；
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture12/img4.png)  
+* guided backprop：此时观察神经网络中某一个神经元对像素值的变化，正常会通过反向传播来得到这个梯度，现在修改ReLu层反向传播，即只有值为正的梯度才会在此处获得反向传播，最终结果显示这样得到的结果更加clean；
