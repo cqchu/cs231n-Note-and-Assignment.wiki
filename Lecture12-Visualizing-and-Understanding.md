@@ -15,7 +15,7 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture12/img4.png)  
 * guided backprop：此时观察神经网络中某一个神经元对像素值的变化，正常会通过反向传播来得到这个梯度，现在修改ReLu层反向传播，即只有值为正的梯度才会在此处获得反向传播，最终结果显示这样得到的结果更加clean，观察一层神经元(所对应的filter)对应的原始像素区域，可以可视化的观察这些神经元究竟在干什么或者说是在找什么；
 * Gradient Ascent：
-  * 生成一幅能最大化分类score或激活一个神经元的人工图像：I = argmax(f(I)) + reg(I)，正则化通常是L2正则化；
+  * 生成一幅能最大化分类score(因为是最大化，所以是Ascent)或激活一个神经元的人工图像：I = argmax(f(I)) + reg(I)，正则化通常是L2正则化；
     1. Initialize image to zeros  
     Repeat:
     2. Forward image to compute current scores
@@ -30,7 +30,7 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture12/img6.png)  
 * Texture synthesis：
   * 将纹理样本图片送入神响；
-  * 将原始图片送入神经网络，计算其在对应层Gram矩阵，计算其与纹理图片Gram矩阵间loss，用Gradient Ascent修改原始图片；
+  * 将原始图片送入神经网络，计算其在对应层Gram矩阵，计算其与纹理图片Gram矩阵间loss，用Gradient descent(因为想要使loss小，所以是下降)修改原始图片；
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture12/img7.png)  
 * Neural Style Transfer：Feature Inversion + Texture synthesis
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture12/img8.png)  
