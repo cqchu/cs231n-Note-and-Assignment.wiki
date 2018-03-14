@@ -11,7 +11,7 @@
   * 根据原始图像数据集，计算图片像素的分布：![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/2.png)
   * 根据"前面"的像素，使用RNN来生成后面的像素值的概率分布，通过使p(x)最大来进行训练；
   * 其哪些像素定义为"前面"，具体参考论文，有多种策略；
-* PixelCNN
+* PixelCNN  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/3.png)
   * 思想和PixelRNN类似，只是是根据前面的像素，通过CNN的方法生成当前像素的概率分布；
   * 由于PixelRNN是序列化的而训练时PixelCNN可以并行，所以PixelCNN训练时会更快一些，但生成时同样很慢；
