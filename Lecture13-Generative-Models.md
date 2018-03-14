@@ -16,4 +16,9 @@
   * 思想和PixelRNN类似，只是是根据前面的像素，通过CNN的方法生成当前像素的概率分布；
   * 由于PixelRNN是序列化的而训练时PixelCNN可以并行，所以PixelCNN训练时会更快一些，但生成时同样很慢；
 ### Variational Autoencoders(VAE,变分自编码器)
-* Autoencoders - 用于学习训练集数据的低维特征表示
+* Autoencoders - 用于学习训练集数据的低维特征表示  
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/4.png)
+  * 对于输入数据，使用一个Encoder(通常是一个前馈神经网络)，将输入**X**映射到一个低维的特征表达**z**，在通过一个Decoder(通常可以是前面神经网络的逆过程)把**z**映射回源数据；
+  * 通过比较真实数据和Encode-Decode过程得到结果之间差别，来训练一个Encode-Decode，以使我们得到的**z**确实含有**X**中最关键的信息；
+  * 其一种应用是，使用Encode-Decode来进行initialize一些监督学习网络，再用少量的labeled的数据进行finetune：比如说取AlexNet的Softmax前面层作为encoder，使用Encode-Decode过程训练网络前面层的特征提取的能力，之后再把Encoder部分加上一个Softmax，使用少量数据进行fine-tuning即可；
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/5.png)
