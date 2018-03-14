@@ -15,5 +15,5 @@
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/3.png)
   * 思想和PixelRNN类似，只是是根据前面的像素，通过CNN的方法生成当前像素的概率分布；
   * 由于PixelRNN是序列化的而训练时PixelCNN可以并行，所以PixelCNN训练时会更快一些，但生成时同样很慢；
-
-
+### Variational Autoencoders(VAE,变分自编码器)
+* Autoencoders - 用于学习训练集数据的低维特征表示
