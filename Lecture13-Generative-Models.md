@@ -40,4 +40,9 @@
     * 但是此种优化方式的一个弊端在于优化θ_g时，D(G(z))越小越需要优化时梯度反而越小，很难训练，所以改为；  
     ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/9.png)
   * 具体训练时可以one by one的训练θ_d和θ_g，也可以先训练k次θ_d再训练k次θ_g，前者会更stable一些；
+* 改进
+  * 将Generator和Discriminator中z到X，以及X到True/False的变换过程用CNN来拟合；
+  * Generarator中是向量Z，通过各种upsample(deconvolution)的方法，还原到图像的shape，而判断图像是否真实的discriminator也是采用一个前馈CNN；
+* 应用
+  * 如一组能生成笑脸女性的图片的向量z_{smileWomen}和无表情女性的向量z_{neutralWomen}，两者相减，得到的就是笑的信息，这组笑的信息加到无表情男性的向量z_{neutralMen}上，会得到笑的男性图片；
 
