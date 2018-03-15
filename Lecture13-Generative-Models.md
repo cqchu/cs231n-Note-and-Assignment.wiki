@@ -2,7 +2,8 @@
 * 相对于supervised learning，其只有data而无label，其最终是要学习一些隐藏在data背后的structure(分布)；
 * 常见的Unsupervised learning有Clustering, dimentionality reduction, feature learning, density estimation等；
 ## Generative Models(a kind of unsupervised learing algorithm)
-* 就是根据一组无标注的训练数据，去生成新的一组sample数据，其和训练数组有着相同的分布(density)；
+* 此前接触的都是判别式模型，很多问题抽象到最底层都是分类问题，语义分割中每个像素属于什么类，RNN预测下一个字符是什么类；
+* 产生式模型就是根据一组无标注的训练数据，去生成新的一组sample数据，其和训练数组有着相同的分布(density)；
   * explicit density estimation: 根据一组数据，直接算出这组数据的分布p(x, y)；
   * implicit density estimation: 根据一组数据，并不是计算其分布p(x, y)，而是直接生成和这组数据同种分布的另一批数据；
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/1.png)
