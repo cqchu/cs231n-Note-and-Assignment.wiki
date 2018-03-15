@@ -24,3 +24,20 @@
   * 通过比较真实数据和Encode-Decode过程得到结果之间差别，来训练一个Encode-Decode，以使我们得到的**z**确实含有**X**中最关键的信息；
   * 其一种应用是，使用Encode-Decode来进行initialize一些监督学习网络，再用少量的labeled的数据进行finetune：比如说取AlexNet的Softmax前面层作为encoder，使用Encode-Decode过程训练网络前面层的特征提取的能力，之后再把Encoder部分加上一个Softmax，使用少量数据进行fine-tuning即可；
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/5.png)
+* VAE
+  * 大致思想
+  * 数学手段
+### GAN(Generative Adversarial Networks)
+* 基本流程
+![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/6.png)
+  * Generator Network：用于生成样本，并希望discriminator network认为这个样本是自然的；
+  * Discriminator Network：用于判断输入的样本是自然的还是Generator生成的；
+* 训练过程
+  * MinMax objective function：![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/7.png)
+    * 其中Discriminator(θ_d)希望能使D(x)尽可能大(接近1)，D(G(z))尽可能小；
+    * Generator(θ_g)希望D(G(z))尽可能大；
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/8.png)
+    * 但是此种优化方式的一个弊端在于优化θ_g时，D(G(z))越小越需要优化时梯度反而越小，很难训练，所以改为；  
+    ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture13/9.png)
+  * 具体训练时可以one by one的训练θ_d和θ_g，也可以先训练k次θ_d再训练k次θ_g，前者会更stable一些；
+
