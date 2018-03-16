@@ -10,13 +10,19 @@
     * agent会接收到r_t和s_t+1；  
   * 最关键的就是根据当前state，agent应该采取什么action来使全局的reward：Σ(γ^t)*r_t最大，γ即上面的discount factor；
 ## Q Learning
+### 基本思路
 * 我们最根本的目标即获得一个最优的策略π*满足：  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture14/3.png)
 * 现在定义两个函数：
-  * value function：衡量当前这个状态有多好，基于这个状态可以到达什么程度的奖励  
+  * value function：衡量当前这个状态有多好，基于这个状态进行无限次action后可以到达什么程度的奖励  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture14/4.png)
-  * Q-value function：衡量在当前状态s采取动作a能达到的最好的结果  
+  * Q-value function：衡量在当前状态s采取动作a之后，其在接下来的action转移过程中能达到的奖励期望；  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture14/5.png)
 * 我们所想获得的最优的策略π*，即应该满足对于每个s，都找到那个能使Q-value function最大的a。而根据Bellman equation有：  
 ![](https://github.com/cqchu/cs231n-Note-and-Assignment/blob/master/NotePicture/Lecture14/6.png)  
-所以我们对于所有的state，计算其执行每一种action的Q即可(显然是不可能的)；
+所以我们对于所有的state，计算其执行每一种action的Q即可，最终得到一个state-action表，称为Q-table；
+### 迭代
+1. 初始化Q-table，其通常是全零的，即每个状态随便乱动都不会有正的和负的反馈，此外还有一个人为设置的R-table，其通常是人为设置的，即这一个状态进行了一个动作能得到的奖励，显然R-table是比较短视的，而利用R-table更新的Q-table在迭代初期，其也是比较短视的，但最终会看的比较"长远"；
+2. 选择一个起始state和起始state(s)对应的action(a)；
+3. 转移到下一个state(s')，并选择一个对应的action(a')；
+4. 使用Bellman Equation更新Q-table，并一直重复2-4迭代尽可能多次，并得到一个最终的Q-table；
