@@ -7,5 +7,5 @@
   * Agent会根据当前state s_t选择一个action a_t；
   * 环境会根据这个action计算reward：r_t = R(s_t, a_t)；
   * 环境同时会计算新的state：s_t+1 = P(s_t, a_t)；
-  * agent会接收到r_t和s_t+1；  
+  * agent会接收到r_t和s_t+1；
 最关键的就是根据当前state，agent应该采取什么action来使全局的reward：Σγ_t*r_t最大，γ_t即上面的discount factor；
